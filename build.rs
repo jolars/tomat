@@ -110,7 +110,11 @@ fn generate_images() -> Result<()> {
     let svg_data = fs::read_to_string(svg_path)?;
 
     // Create resvg tree
-    let tree = match resvg::usvg::Tree::from_str(&svg_data, &resvg::usvg::Options::default()) {
+    let tree = match resvg::usvg::Tree::from_str(
+        &svg_data,
+        &resvg::usvg::Options::default(),
+        &resvg::usvg::Resolvers::default(),
+    ) {
         Ok(tree) => tree,
         Err(_e) => {
             return Ok(());
@@ -175,9 +179,12 @@ fn generate_og_image(tree: &resvg::usvg::Tree, output_path: &str) -> Result<()> 
     let text_svg_path = "images/logo-text.svg";
     let text_tree = if std::path::Path::new(text_svg_path).exists() {
         match fs::read_to_string(text_svg_path) {
-            Ok(svg_data) => {
-                resvg::usvg::Tree::from_str(&svg_data, &resvg::usvg::Options::default()).ok()
-            }
+            Ok(svg_data) => resvg::usvg::Tree::from_str(
+                &svg_data,
+                &resvg::usvg::Options::default(),
+                &resvg::usvg::Resolvers::default(),
+            )
+            .ok(),
             Err(_e) => None,
         }
     } else {
