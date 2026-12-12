@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.16.1](https://github.com/jolars/tomat/compare/v2.16.0...v2.16.1) (2026-12-12)
+
+### Bug Fixes
+
+- **deps:** update serde_json to 1.0.157 ([`5537598`](https://github.com/jolars/tomat/commit/5537598c024766f873e2ae9fa5c994ec832cfff1))
+
 ## [2.16.0](https://github.com/jolars/tomat/compare/v2.15.0...v2.16.0) (2026-11-07)
 
 ### Features
