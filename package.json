@@ -10,6 +10,6 @@
     "docs:test": "node --test scripts/docs-hosting.test.mjs"
   },
   "devDependencies": {
-    "wrangler": "4.175.0"
+    "wrangler": "4.176.0"
   }
 }
