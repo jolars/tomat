@@ -31,7 +31,7 @@ fn test_precise_timer_completion() -> Result<(), Box<dyn std::error::Error>> {
     daemon.send_command(&["start", "--work", "0.05", "--break", "0.05"])?;
 
     // Wait for timer to complete
-    daemon.wait_for_completion(10)?;
+    daemon.wait_for_phase("break", 10)?;
 
     // Should have transitioned to break phase and be paused (default auto_advance=false)
     let status = daemon.get_status()?;
@@ -61,7 +61,7 @@ fn test_auto_advance_true_continues_automatically() -> Result<(), Box<dyn std::e
     ])?;
 
     // Wait for timer to complete and auto-advance
-    daemon.wait_for_completion(10)?;
+    daemon.wait_for_phase("break", 10)?;
 
     // Should have transitioned to break phase and still be running
     let status = daemon.get_status()?;
@@ -83,7 +83,7 @@ fn test_auto_advance_false_pauses_after_transition() -> Result<(), Box<dyn std::
     daemon.send_command(&["start", "--work", "0.05", "--break", "0.05"])?;
 
     // Wait for timer to complete
-    daemon.wait_for_completion(10)?;
+    daemon.wait_for_phase("break", 10)?;
 
     // Should transition to break but be paused
     let status = daemon.get_status()?;
@@ -222,7 +222,7 @@ fn test_toggle_from_paused_with_auto_advance_false() -> Result<(), Box<dyn std::
 
     // Start timer, let it complete to break, then toggle
     daemon.send_command(&["start", "--work", "0.05", "--break", "0.05"])?;
-    daemon.wait_for_completion(10)?;
+    daemon.wait_for_phase("break", 10)?;
 
     // Should be in paused break
     let status = daemon.get_status()?;
@@ -261,7 +261,7 @@ fn test_stop_and_start_preserves_auto_advance_setting() -> Result<(), Box<dyn st
     ])?;
 
     // Wait for completion - should auto-advance to running break
-    daemon.wait_for_completion(10)?;
+    daemon.wait_for_phase("break", 10)?;
 
     let status = daemon.get_status()?;
     let class = status.get("class").and_then(|v| v.as_str()).unwrap();
@@ -370,7 +370,7 @@ auto_advance = "all"
     daemon.send_command(&["toggle"])?;
 
     // Wait for work phase to complete
-    daemon.wait_for_completion(10)?;
+    daemon.wait_for_phase("break", 10)?;
 
     // With auto_advance="all", should automatically continue to break
     let status = daemon.get_status()?;

@@ -150,54 +150,29 @@ impl TestDaemon {
         self.send_command(&["status"])
     }
 
-    /// Wait for timer to complete and transition (paused for auto_advance=false, continued for auto_advance=true)
-    pub fn wait_for_completion(&self, max_wait: u64) -> Result<(), Box<dyn std::error::Error>> {
+    /// Wait until the timer reaches the expected phase, whether running or paused.
+    pub fn wait_for_phase(
+        &self,
+        expected_phase: &str,
+        max_wait: u64,
+    ) -> Result<(), Box<dyn std::error::Error>> {
         let start = std::time::Instant::now();
         let max_duration = Duration::from_secs(max_wait);
 
-        // For auto_advance=false timers, we wait for paused state
-        // For auto_advance=true timers, we wait for phase change
-        let mut initial_phase: Option<String> = None;
-        let mut timer_completed = false;
-
         loop {
-            if start.elapsed() > max_duration {
-                return Err("Timeout waiting for timer completion".into());
-            }
-
             let status = self.get_status()?;
-
-            // Record initial phase
-            if initial_phase.is_none()
-                && let Some(class) = status.get("class").and_then(|v| v.as_str())
-            {
-                initial_phase = Some(class.to_string());
+            if let Some(class) = status.get("class").and_then(|v| v.as_str()) {
+                let phase = class.strip_suffix("-paused").unwrap_or(class);
+                if phase == expected_phase {
+                    return Ok(());
+                }
             }
 
-            // Check if timer shows 00:00 (completed but not yet transitioned)
-            if let Some(text) = status.get("text").and_then(|v| v.as_str())
-                && text.contains("00:00")
-                && !timer_completed
-            {
-                // Timer reached 00:00, wait a moment for automatic transition
-                thread::sleep(Duration::from_millis(1500));
-                timer_completed = true;
-                continue;
-            }
-
-            // Check for state after completion
-            if timer_completed
-                && let Some(class) = status.get("class").and_then(|v| v.as_str())
-                && let Some(ref initial) = initial_phase
-            {
-                // Check for auto_advance=false: should be paused in new phase
-                if class.contains("paused") && !class.contains(initial) {
-                    return Ok(()); // Successfully transitioned to paused state
-                }
-                // Check for auto_advance=true: should be running in new phase
-                if !class.contains("paused") && !class.contains(initial) {
-                    return Ok(()); // Successfully transitioned to running state
-                }
+            if start.elapsed() >= max_duration {
+                return Err(format!(
+                    "Timeout waiting for {expected_phase} phase. Last status: {status}"
+                )
+                .into());
             }
 
             thread::sleep(Duration::from_millis(100));

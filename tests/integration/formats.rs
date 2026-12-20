@@ -97,7 +97,7 @@ fn test_status_plain_format_shows_pause_symbol() -> Result<(), Box<dyn std::erro
 
     // Start timer and wait for it to transition to paused break
     daemon.send_command(&["start", "--work", "0.05", "--break", "0.05"])?;
-    daemon.wait_for_completion(10)?;
+    daemon.wait_for_phase("break", 10)?;
     thread::sleep(Duration::from_millis(200));
 
     // Get plain output status
