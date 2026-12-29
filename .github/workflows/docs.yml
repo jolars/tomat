@@ -26,17 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: cachix/install-nix-action@v32
-        with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-
-      - uses: cachix/cachix-action@v18
-        with:
-          name: devenv
-
-      - name: Install devenv
-        shell: bash
-        run: nix profile install --accept-flake-config nixpkgs#devenv
+      - uses: jolars/setup-devenv@v1
 
       - name: Install website tooling
         run: pnpm install --frozen-lockfile
