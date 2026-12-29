@@ -31,16 +31,12 @@ jobs:
       - name: Install website tooling
         run: pnpm install --frozen-lockfile
 
-      - name: Build documentation and legacy redirects
-        run: pnpm docs:build
-
-      - name: Test hosting and installer
+      - name: Build and validate documentation and installer
         run: |
+          pnpm docs:build
           pnpm docs:test
+          pnpm docs:deploy:check
           scripts/test-installer.sh
-
-      - name: Validate Worker deployment
-        run: pnpm docs:deploy:check
 
       - uses: actions/upload-artifact@v7
         with:

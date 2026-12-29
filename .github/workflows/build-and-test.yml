@@ -69,17 +69,12 @@ jobs:
       - name: Install website tooling
         run: pnpm install --frozen-lockfile
 
-      - name: Build documentation and legacy redirects
-        run: pnpm docs:build
-
-      - name: Test documentation hosting
-        run: pnpm docs:test
-
-      - name: Validate Worker deployment
-        run: pnpm docs:deploy:check
-
-      - name: Test installer
-        run: scripts/test-installer.sh
+      - name: Build and validate documentation and installer
+        run: |
+          pnpm docs:build
+          pnpm docs:test
+          pnpm docs:deploy:check
+          scripts/test-installer.sh
 
   security-audit:
     name: Security Audit
