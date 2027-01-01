@@ -26,7 +26,7 @@ timer will still work normally with desktop notifications only.
 
 ### Problem 
 
-`cargo install tomat` fails with compilation errors.
+`cargo install --locked tomat` fails with compilation errors.
 
 ### Solution
 

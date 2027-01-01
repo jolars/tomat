@@ -149,7 +149,7 @@ Cargo installed, follow the instructions at
 <https://www.rust-lang.org/tools/install> first to set up your Rust environment.
 
 ```bash
-cargo install tomat
+cargo install --locked tomat
 ```
 
 ## Building from Source

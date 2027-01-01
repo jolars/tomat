@@ -41,7 +41,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://tomat.cc/install | sh
 You can also use Cargo or a package manager:
 
 ```bash
-cargo install tomat
+cargo install --locked tomat
 
 # Homebrew (macOS and Linux)
 brew install jolars/tap/tomat

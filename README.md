@@ -150,7 +150,7 @@ you're using home manager, you're in luck! Tomat is supported as a module:
 ### Install from Crates.io
 
 ```bash
-cargo install tomat
+cargo install --locked tomat
 ```
 
 ### Prerequisites for Building
@@ -426,7 +426,7 @@ The output type can be changed via the `-o` (`--output`) flag, with options
 
 ```bash
 # One-time setup
-cargo install tomat
+cargo install --locked tomat
 
 # Daily usage
 tomat daemon start
