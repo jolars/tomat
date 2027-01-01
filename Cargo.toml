@@ -2,6 +2,7 @@
 name = "tomat"
 version = "2.16.0"
 edition = "2024"
+rust-version = "1.89"
 description = "A cross-platform Pomodoro timer with daemon support"
 license = "MIT"
 homepage = "https://tomat.cc"

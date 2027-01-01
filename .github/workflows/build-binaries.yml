@@ -62,9 +62,9 @@ jobs:
           ref: ${{ github.event.release.tag_name || inputs.tag || github.ref }}
 
       - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: ${{ matrix.target }}
+        run: |
+          rustup toolchain install --profile minimal
+          rustup target add ${{ matrix.target }}
 
       - name: Install system dependencies
         if: matrix.no_audio != true && runner.os == 'Linux'
