@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.16.1](https://github.com/jolars/tomat/compare/v2.16.0...v2.16.1) (2027-01-01)
+
+### Bug Fixes
+
+- **aur:** replace `gcc-libs` with `libgcc` for `tomat-bin` ([`8c9dcbd`](https://github.com/jolars/tomat/commit/8c9dcbd50842d4e64b93168f71be3a634bd32110)), fixes [#156](https://github.com/jolars/tomat/issues/156)
+- **deps:** update serde_json to 1.0.157 ([`5537598`](https://github.com/jolars/tomat/commit/5537598c024766f873e2ae9fa5c994ec832cfff1))
+
 ## [2.16.0](https://github.com/jolars/tomat/compare/v2.15.0...v2.16.0) (2026-11-07)
 
 ### Features
